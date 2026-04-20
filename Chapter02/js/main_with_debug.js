@@ -22,8 +22,7 @@ function addColumns(cityPop){
     document.querySelectorAll("tr").forEach(function(row, i){
 
     	if (i == 0){
-
-    		row.insertAdjacntHTML('beforeend', '<th>City Size</th>');
+            row.insertAdjacentHTML('beforeend', '<th>City Size</th>');
     	} else {
 
     		var citySize;
@@ -32,13 +31,13 @@ function addColumns(cityPop){
     			citySize = 'Small';
 
     		} else if (cityPop[i-1].population < 500000){
-    			citysize = 'Medium';
+    			citySize = 'Medium';
 
     		} else {
     			citySize = 'Large';
     		};
 
-			row.insertAdjacntHTML = '<td' + citySize + '</td>';
+			row.insertAdjacentHTML('beforeend', '<td>' + citySize + '</td>');
     	};
     });
 };
@@ -73,21 +72,11 @@ function addEvents(){
 	document.querySelector("table").addEventListener("click", clickme)
 };
 
-// Add all scripts to the JS folder
-//var myDiv =  document.querySelector("#mydiv").insertAdjacentHTML('beforeend',"Hello World!");
-//myDiv.innerHTML = "Hello World";
-
-function myFunc(){
-    var myDiv =  document.querySelector("#mydiv").insertAdjacentHTML('beforeend',"Hello World!");
-
-   // myDiv.innerHTML = "Hello World.";
-};
-
-window.onload = myFunc();
 
 //initialize function called when the script loads
 function initialize(){
     cities();
+    addColumns(cityPop);
     addEvents();
 };
 
@@ -142,63 +131,52 @@ function cities(){
 window.onload = initialize();
 
 //Added at Example 3.5 line 44...
-    //get the div id
-    var theid = document.querySelector('#mydiv').getAttribute('id');
-
-    //theid is 'mydiv;; add it as text to the div
-    document.querySelector('#mydiv').insertAdjacentHTML('beforeend',theid);
-
-    //add the class 'foo' to the div
-    document.querySelector('#mydiv').setAttribute('class', 'foo');
-
-    //Check your work with the Inspector!
-
 //get the div id
-    //var theid = document.querySelector('#mydiv').id;
+var theid = document.querySelector('#mydiv').getAttribute('id');
 
-    //set the id to newdiv
-    //document.querySelector('#mydiv').id = "newdiv";
+//theid is 'mydiv;; add it as text to the div
+document.querySelector('#mydiv').insertAdjacentHTML('beforeend',theid);
 
-    //set the class 
-    //document.querySelector('#newDiv').className = "foo";
+//add the class 'foo' to the div
+document.querySelector('#mydiv').setAttribute('class', 'foo');
 
 //Added below Example 3.6...
-    //change the text color
-    document.querySelector('#mydiv').style.color = 'red';
+//change the text color
+document.querySelector('#mydiv').style.color = 'red';
 
-    //change the text size and alignment
-    document.querySelector('#mydiv').style.fontSize = '2em';
-    document.querySelector('#mydiv').style.textAlign = 'left';
+//change the text size and alignment
+document.querySelector('#mydiv').style.fontSize = '2em';
+document.querySelector('#mydiv').style.textAlign = 'left';
 
-    //get the text color and add it as text to the div
-    var thecolor = document.querySelector('#mydiv').style.color;
-    document.querySelector('#mydiv').insertAdjacentHTML('beforeend',thecolor);
+//get the text color and add it as text to the div
+var thecolor = document.querySelector('#mydiv').style.color;
+document.querySelector('#mydiv').insertAdjacentHTML('beforeend',thecolor);
 
 //Added below Example 3.7...
-    //iterate over each script element and add each one's source url as text to the div
-    document.querySelectorAll("script").forEach(function(selectedScript){
-        var thesource = selectedScript.src;
-        document.querySelector('#mydiv').insertAdjacentHTML('beforeend',thesource);
-    })
+//iterate over each script element and add each one's source url as text to the div
+document.querySelectorAll("script").forEach(function(selectedScript){
+    var thesource = selectedScript.src;
+    document.querySelector('#mydiv').insertAdjacentHTML('beforeend',thesource);
+})
 
 //Added below Example 3.8...
-    //click listener with anonymous handler function
-    document.querySelector("table").addEventListener("click", function(){
-        alert('Madison Rocks! Go Badgers!');
-    });
+//click listener with anonymous handler function
+document.querySelector("table").addEventListener("click", function(){
+    alert('Madison Rocks! Go Badgers!');
+});
 
-    //named handler function for removable listener
-    function clickme(){
-        alert('Yeah Green Bay! Go Packers!');
-    };
+//named handler function for removable listener
+function clickme(){
+    alert('Yeah Green Bay! Go Packers!');
+};
 
-    //add the event listener
-    document.querySelector("table").addEventListener('click', clickme);
+//add the event listener
+document.querySelector("table").addEventListener('click', clickme);
 
-    //remove the event listener
-    document.querySelector("table").removeEventListener('click', clickme);
+//remove the event listener
+document.querySelector("table").removeEventListener('click', clickme);
 
 
 // Example 3.9...
 //change the text color
-document.querySelector('#mydiv').style.color = 'red';
+document.querySelector('#mydiv').style.color = 'gold';
